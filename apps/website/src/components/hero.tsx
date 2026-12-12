@@ -11,7 +11,9 @@ export function Hero() {
             <span className="pulse" />
             {hero.eyebrow}
           </p>
-          <h1>{hero.title}</h1>
+          <h1>
+            {hero.title} <em>{hero.titleEmphasis}</em>
+          </h1>
           <p className="hero-lede">{hero.lede}</p>
           <div className="hero-actions">
             <a className="button" href={hero.primaryCta.href}>

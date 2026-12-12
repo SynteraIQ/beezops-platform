@@ -61,7 +61,8 @@ export const navLinks: NavLink[] = [
 
 export const hero = {
   eyebrow: "AI-native consulting & platform",
-  title: "Engineers who put AI into production.",
+  title: "Engineers who put AI",
+  titleEmphasis: "into production.",
   lede: "We embed AI engineers, solution architects, platform engineers and DevOps specialists in your team. We also bring a working platform, so your first sprint starts with running software instead of an empty repo.",
   primaryCta: { label: "Plan an engagement", href: "#contact" },
   secondaryCta: { label: "Explore roles", href: "#talent" },
