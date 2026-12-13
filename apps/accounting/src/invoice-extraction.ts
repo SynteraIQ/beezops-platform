@@ -1,7 +1,7 @@
 import "server-only";
 
 import { and, eq } from "drizzle-orm";
-import { agentRuns, documentSourceItems, getDatabase, type JsonObject } from "@beezops/database";
+import { agentRuns, documentSourceItems, getDatabase } from "@beezops/database";
 import { getGoogleDriveInvoicePdf } from "./google-drive-connection";
 import { parseCanonicalInvoice, type CanonicalInvoice } from "./types/invoice";
 
@@ -238,7 +238,7 @@ export async function extractAndSaveGoogleDriveInvoice(sourceId: string, fileId:
           invoice,
           source: { documentSourceId: document.sourceId, externalFileId: document.fileId, modifiedTime: document.modifiedTime },
           extraction: { provider: "openai", promptVersion: "canonical-invoice-v2" },
-        } as JsonObject,
+        },
         startedAt,
         completedAt,
       })

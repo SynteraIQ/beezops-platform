@@ -1,32 +1,32 @@
-export interface CanonicalInvoiceTaxIdentifier {
+export type CanonicalInvoiceTaxIdentifier = {
   scheme: string | null;
   value: string | null;
   countryCode: string | null;
-}
+};
 
-export interface CanonicalInvoiceTaxComponent {
+export type CanonicalInvoiceTaxComponent = {
   label: string | null;
   rate: string | null;
   amount: string | null;
   jurisdiction: string | null;
-}
+};
 
-export interface CanonicalInvoiceLineItem {
+export type CanonicalInvoiceLineItem = {
   description: string | null;
   quantity: string | null;
   unitPrice: string | null;
   amount: string | null;
   code: string | null;
   codeSystem: string | null;
-}
+};
 
-export interface CanonicalInvoiceEvidence {
+export type CanonicalInvoiceEvidence = {
   field: string;
   quote: string;
   page: number | null;
-}
+};
 
-export interface CanonicalInvoice {
+export type CanonicalInvoice = {
   schemaVersion: "2";
   jurisdictionCountryCode: string | null;
   supplierName: string | null;
@@ -45,7 +45,7 @@ export interface CanonicalInvoice {
   total: string | null;
   lineItems: CanonicalInvoiceLineItem[];
   evidence: CanonicalInvoiceEvidence[];
-}
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);

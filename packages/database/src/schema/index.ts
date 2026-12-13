@@ -9,6 +9,7 @@ export type { JsonObject, JsonValue } from "./agent-learning";
 export { providerConnections } from "./connections";
 export type { ProviderAccountMetadata } from "./connections";
 export { accountingClients } from "./clients";
+export { documentSourceItems, documentSources } from "./document-sources";
 export {
   bankStatementImports,
   bankTransactions,
