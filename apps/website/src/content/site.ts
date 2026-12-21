@@ -96,7 +96,6 @@ export const capabilities: string[] = [
   "Evals & observability",
   "Kubernetes & IaC",
   "AWS · Azure · GCP",
-  "MLOps / LLMOps",
   "AI governance",
 ];
 
