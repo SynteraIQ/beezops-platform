@@ -2,8 +2,12 @@ import { contact } from "./site";
 
 const linkedInHosts = new Set(["linkedin.com", "www.linkedin.com"]);
 
+export function contactEmail(): string | null {
+  return process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null;
+}
+
 export function contactMailto(): string | null {
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+  const email = contactEmail();
   if (!email) {
     return null;
   }

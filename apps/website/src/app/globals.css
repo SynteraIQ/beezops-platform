@@ -402,3 +402,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .start-panel { padding: 24px; }
   .option-grid, .form-row, .form-row-3 { grid-template-columns: 1fr; }
 }
+
+/* Privacy and legal links */
+.footer-legal-links { display: inline-flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer-legal a { color: inherit; }
+.footer-legal a:hover { color: var(--ink); }
+.form-submit p a, .article-section p a { color: var(--honey-text); }
