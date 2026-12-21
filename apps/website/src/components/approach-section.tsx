@@ -1,4 +1,4 @@
-import { approach, guardrails } from "../content/site";
+import { guardrails } from "../content/site";
 import { SectionHeading } from "./section-heading";
 
 export function ApproachSection() {
@@ -9,7 +9,7 @@ export function ApproachSection() {
           index="02"
           kicker="How we build"
           title="Fast and safe, by design."
-          lede="AI makes writing code cheap. We make it cheap to know a change is safe, with the same guardrails on every engagement."
+          lede="The same four guardrails on every engagement."
         />
         <div className="guardrail-grid">
           {guardrails.map((guardrail, position) => (
@@ -20,15 +20,6 @@ export function ApproachSection() {
             </article>
           ))}
         </div>
-        <ol className="approach-steps">
-          {approach.map((step, position) => (
-            <li key={step.title}>
-              <span className="mono step-index">Step {position + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.summary}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

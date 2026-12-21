@@ -10,7 +10,7 @@ export function TalentSection() {
           index="01"
           kicker="Builders"
           title="Product builders who ship with AI, and ship safely."
-          lede="Add individual builders or a complete product pod. Every engineer uses AI to work faster and brings the production habits that keep that speed from turning into incidents."
+          lede="One specialist or a full product pod."
         />
         <div className="role-grid">
           {roles.map((role) => (

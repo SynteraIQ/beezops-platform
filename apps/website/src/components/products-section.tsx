@@ -6,10 +6,10 @@ export function ProductsSection() {
     <section className="section section-alt" id="products">
       <div className="container">
         <SectionHeading
-          index="05"
+          index="03"
           kicker="Products"
           title="We build products, not just projects."
-          lede="Alongside client work, we keep building our own AI products. Using our practices every day is how we keep them sharp."
+          lede="We use our own practices on our own products."
         />
         <div className="product-grid">
           {products.map((product) => (
