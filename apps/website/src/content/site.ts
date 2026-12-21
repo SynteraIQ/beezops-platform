@@ -3,12 +3,6 @@ export type NavLink = {
   href: string;
 };
 
-export type Service = {
-  title: string;
-  summary: string;
-  outcomes: string[];
-};
-
 export type Role = {
   slug: string;
   title: string;
@@ -73,7 +67,6 @@ export const brand = {
 export const navLinks: NavLink[] = [
   { label: "Hire", href: "/hire" },
   { label: "How we build", href: "/#approach" },
-  { label: "Services", href: "/#services" },
   { label: "Products", href: "/#products" },
   { label: "Blog", href: "/blog" },
 ];
@@ -84,7 +77,7 @@ export const hero = {
   eyebrow: "AI-native product builders",
   title: "Move fast",
   titleEmphasis: "without breaking things.",
-  lede: "Every team can now ship faster with AI. Few can do it safely. BeezOps provides product builders who pair AI-speed delivery with the engineering discipline that keeps production stable, and we keep building products of our own.",
+  lede: "AI engineers, architects and platform builders who ship fast and keep production stable.",
   primaryCta: { label: "Talk to us", href: contactHref },
   secondaryCta: { label: "Meet the builders", href: "/#builders" },
 };
@@ -156,77 +149,19 @@ export const roles: Role[] = [
 export const guardrails: Guardrail[] = [
   {
     title: "Evals before release",
-    summary: "Every AI feature ships with an evaluation suite, and releases are gated on it like tests.",
+    summary: "Releases are gated on evals, like tests.",
   },
   {
     title: "Risk-aware review",
-    summary: "Changes are checked against what broke before. It is the same idea behind our product Red Zone.",
+    summary: "Review effort goes where things broke before.",
   },
   {
     title: "Observability from day one",
-    summary: "Quality, latency and cost are measured in production from the first release, not after an incident.",
+    summary: "Quality, latency and cost tracked from release one.",
   },
   {
     title: "People own the decisions",
-    summary: "AI drafts, explores and accelerates. Engineers review, approve and stay accountable for what ships.",
-  },
-];
-
-export const approach: Step[] = [
-  {
-    title: "Discover",
-    summary: "Map the workflow, the data and the constraints. Agree what success looks like and how we will measure it.",
-  },
-  {
-    title: "Prototype",
-    summary: "Build a working slice against real data, with evals from the first day.",
-  },
-  {
-    title: "Productionize",
-    summary: "Harden security, observability, cost controls and release gates, then roll out in stages.",
-  },
-  {
-    title: "Operate & transfer",
-    summary: "Run it with you, improve it from real usage, and hand over the runbooks and the skills.",
-  },
-];
-
-export const services: Service[] = [
-  {
-    title: "AI Strategy & Readiness",
-    summary:
-      "Find the use cases worth building, check your data and systems are ready for them, and leave with a roadmap your team can actually execute.",
-    outcomes: ["Use-case portfolio & ROI", "Data readiness review", "Build vs. buy decisions"],
-  },
-  {
-    title: "Agentic & GenAI Engineering",
-    summary:
-      "Agents, copilots and workflow automation built on current models, with tool use, memory and human approval steps where they matter.",
-    outcomes: ["Production agents", "Human-in-the-loop flows", "Tool & API integration"],
-  },
-  {
-    title: "Data, RAG & Knowledge",
-    summary:
-      "Ingestion, document extraction and retrieval pipelines that give models the right context, grounded in your own sources.",
-    outcomes: ["Document extraction", "Vector & graph retrieval", "Source-grounded answers"],
-  },
-  {
-    title: "Platform Engineering",
-    summary:
-      "The internal platform that AI workloads run on: golden paths, multi-tenant foundations, model gateways and secure connectors.",
-    outcomes: ["Internal developer platform", "Model & tool gateways", "Multi-tenant foundations"],
-  },
-  {
-    title: "DevOps, MLOps & LLMOps",
-    summary:
-      "CI/CD for code, prompts and models. Evaluation pipelines, release gates, and monitoring for quality, latency and spend.",
-    outcomes: ["Eval-gated releases", "Prompt & model versioning", "Cost & latency monitoring"],
-  },
-  {
-    title: "AI Governance & Security",
-    summary:
-      "Access control, audit trails, PII handling and policy guardrails, designed in from day one rather than bolted on before an audit.",
-    outcomes: ["RBAC & tenant isolation", "Full audit trails", "Red-teaming & guardrails"],
+    summary: "AI drafts. Engineers approve and own what ships.",
   },
 ];
 
@@ -265,50 +200,36 @@ export const gettingStarted: Step[] = [
   {
     title: "Book a call",
     summary:
-      "A 30-minute conversation about what you're building, your stack and your timeline. No preparation needed and no obligation.",
+      "30 minutes on what you're building. No obligation.",
   },
   {
     title: "Meet your team",
     summary:
-      "Within a few days we propose the builders and the engagement model that fit, with a first milestone and a written scope.",
+      "We propose builders, a first milestone and a written scope.",
   },
   {
     title: "Ship a first sprint",
     summary:
-      "Start with a short, focused sprint against that milestone. You see working software early and decide how to continue from there.",
+      "See working software early, then decide how to continue.",
   },
 ];
 
 export const faqs: Faq[] = [
   {
     question: "What kind of work do you take on?",
-    answer:
-      "Products and workflows where AI is part of the build: agents, retrieval and LLM features, plus the platform, data and DevOps work that gets them safely into production.",
+    answer: "AI products and features, plus the platform, data and DevOps work to run them in production.",
   },
   {
     question: "Can we start small?",
-    answer:
-      "Yes. Many clients start with an Advisory Sprint or a single embedded builder, then grow into a Product Pod once the first milestone lands.",
-  },
-  {
-    question: "How quickly can builders start?",
-    answer:
-      "It depends on the roles and the size of the team. We confirm a start date on the first call and in the written scope.",
+    answer: "Yes. Start with one builder or a short advisory sprint and grow from there.",
   },
   {
     question: "What does it cost?",
-    answer:
-      "Pricing depends on the engagement model and team size. After the first call we send a written proposal for the first sprint, so you know the cost before you commit.",
-  },
-  {
-    question: "How do you keep fast work from breaking things?",
-    answer:
-      "Every engagement uses the same guardrails: evals before release, risk-aware code review, observability from day one, and people who own each decision.",
+    answer: "It depends on team size and length. You get a written proposal before you commit.",
   },
   {
     question: "Do you work inside our team and tools?",
-    answer:
-      "Yes. Builders join your repositories, rituals and communication channels, and document as they go so your team can own the work afterwards.",
+    answer: "Yes. Builders join your repos and channels, and document as they go.",
   },
 ];
 
@@ -318,7 +239,7 @@ export const products: Product[] = [
     status: "Live",
     tagline: "Ship fast. Catch the risky change first.",
     summary:
-      "Red Zone checks a code change against your repository's history: past review concerns, reverts and risky areas. Teams can move quickly and still see which changes deserve a closer look before they merge.",
+      "Checks each pull request against your repo's history of reverts and review concerns, so risky changes get a closer look.",
     href: "https://redzone.beezops.ai",
   },
   {
@@ -326,7 +247,7 @@ export const products: Product[] = [
     status: "In development",
     tagline: "AI agents for accounting teams.",
     summary:
-      "Invoice intake and extraction, client matching and bank reconciliation, with every agent action recorded for review.",
+      "Invoice intake, client matching and bank reconciliation, with every agent action logged.",
   },
 ];
 
@@ -334,20 +255,20 @@ export const customers: Customer[] = [
   {
     name: "24x7Systems",
     summary:
-      "IT services and consulting firm in Roswell, Georgia, delivering cloud, security, data and custom software for public and private sector clients.",
+      "IT services and consulting, Roswell, Georgia.",
     href: "https://24x7systems.com/",
   },
   {
     name: "WAISL Digital",
     summary:
-      "Digital transformation company building AI, analytics and operations technology for airports, transport, energy and smart cities.",
+      "AI and operations technology for airports and transport.",
     href: "https://www.waisldigital.com/",
   },
 ];
 
 export const hireRequest = {
   title: "Tell us what you need.",
-  lede: "A few details about the work and your team. We will reply with suggested builders and a first milestone.",
+  lede: "A few details and we'll reply with suggested builders and a first milestone.",
   teamSizes: ["1 builder", "2–3 builders", "4–6 builders", "7 or more", "Not sure yet"],
   timelines: ["As soon as possible", "Within a month", "In 1–3 months", "Just exploring"],
   notSureModel: "Not sure yet",
@@ -358,6 +279,6 @@ export const hireRequest = {
 
 export const contact = {
   title: "Tell us what you're building.",
-  lede: "Share the problem, your stack and your timeline. We'll suggest the right builders and a first milestone.",
+  lede: "Share the problem and your timeline. We'll suggest builders and a first milestone.",
   emailSubject: "Enquiry from beezops.ai",
 };

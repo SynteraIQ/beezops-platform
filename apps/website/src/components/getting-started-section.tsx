@@ -10,10 +10,10 @@ export function GettingStartedSection({ numbered = true }: GettingStartedSection
     <section className="section section-alt" id="start">
       <div className="container">
         <SectionHeading
-          index={numbered ? "06" : undefined}
+          index={numbered ? "04" : undefined}
           kicker="Getting started"
           title="Three steps to your first sprint."
-          lede="No long sales cycle. One conversation, a clear proposal, then working software."
+          lede="One call, a clear proposal, then working software."
         />
         <ol className="start-steps">
           {gettingStarted.map((step, position) => (
