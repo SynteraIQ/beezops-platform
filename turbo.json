@@ -23,6 +23,8 @@
         "GITHUB_TOKEN",
         "GOOGLE_CLIENT_ID",
         "GOOGLE_CLIENT_SECRET",
+        "HIRE_REQUEST_FROM",
+        "HIRE_REQUEST_TO",
         "NEXTAUTH_SECRET",
         "NEXTAUTH_URL",
         "NANGO_SECRET_KEY",
@@ -34,6 +36,7 @@
         "REDZONE_DEV_MODE",
         "REDZONE_EXPERT_MAP_PR_LIMIT",
         "REDZONE_PR_LIMIT",
+        "RESEND_API_KEY",
         "VERCEL_CONNECT_SLACK_CONNECTOR"
       ]
     },
