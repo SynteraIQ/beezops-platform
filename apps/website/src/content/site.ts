@@ -78,7 +78,7 @@ export const navLinks: NavLink[] = [
   { label: "Blog", href: "/blog" },
 ];
 
-export const contactHref = "/#contact";
+export const contactHref = "/start";
 
 export const hero = {
   eyebrow: "AI-native product builders",
@@ -331,6 +331,17 @@ export const products: Product[] = [
 ];
 
 export const customers: Customer[] = [];
+
+export const hireRequest = {
+  title: "Tell us what you need.",
+  lede: "A few details about the work and your team. We will reply with suggested builders and a first milestone.",
+  teamSizes: ["1 builder", "2–3 builders", "4–6 builders", "7 or more", "Not sure yet"],
+  timelines: ["As soon as possible", "Within a month", "In 1–3 months", "Just exploring"],
+  notSureModel: "Not sure yet",
+  successTitle: "Thanks, we've got it.",
+  successBody: "Your request is on its way to our team. We'll reply to the email you gave us.",
+  emailSubject: "Hire request from beezops.ai",
+};
 
 export const contact = {
   title: "Tell us what you're building.",
