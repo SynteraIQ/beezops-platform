@@ -4,6 +4,7 @@ import { brand } from "../content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(brand.url),
   title: `${brand.name} | ${brand.tagline}`,
   description: brand.description,
   openGraph: {

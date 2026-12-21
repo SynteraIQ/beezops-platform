@@ -311,3 +311,42 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .pulse { animation: none; }
   .button, .role-card { transition: none; }
 }
+
+/* Hire pages */
+.role-card-link { color: inherit; text-decoration: none; }
+.role-more { padding-top: 4px; font-weight: 600; font-size: 15px; }
+.role-more span { color: var(--honey-text); }
+.role-card-link:hover .role-more { color: var(--honey-text); }
+.hire-hero { padding-top: 96px; padding-bottom: 96px; }
+.hire-hero .section-lede { margin-bottom: 0; }
+.hire-hero .article-back { display: flex; width: fit-content; }
+.hire-title { max-width: 900px; }
+.hire-roles { padding-top: 0; }
+.hire-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+.hire-list { display: grid; margin-top: 24px; border-top: 1px solid var(--ink); }
+.hire-list li { position: relative; padding: 18px 0 18px 30px; border-bottom: 1px solid var(--rule); font: 400 20px/1.4 var(--serif); }
+.hire-list li::before { content: "⬡"; position: absolute; left: 0; top: 20px; color: var(--honey); font-size: 14px; }
+.skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.skill-group { display: grid; align-content: start; gap: 16px; padding: 28px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+.skill-group h3 { font-size: 22px; letter-spacing: -.01em; }
+.skill-group .chip-list { margin-top: 0; }
+.hire-guardrails { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.hire-guardrails .mono { color: var(--honey-text); }
+.hire-guardrails ul { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--ink-soft); }
+.hire-guardrails li::before { content: "✓"; margin-right: 8px; color: var(--sage); }
+.other-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; border-top: 1px solid var(--ink); }
+.other-roles a { display: flex; justify-content: space-between; padding: 20px 24px 20px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font: 400 21px var(--serif); }
+.other-roles a span { color: var(--honey-text); }
+.other-roles a:hover { color: var(--honey-text); }
+.hire-cta { margin-top: 64px; }
+.section-lede a { color: var(--honey-text); }
+
+@media (max-width: 1080px) {
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .other-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hire-columns, .skill-grid, .other-roles { grid-template-columns: 1fr; }
+  .hire-columns { gap: 48px; }
+  .hire-hero { padding-top: 64px; padding-bottom: 72px; }
+}

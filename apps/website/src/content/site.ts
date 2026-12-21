@@ -10,6 +10,7 @@ export type Service = {
 };
 
 export type Role = {
+  slug: string;
   title: string;
   alias?: string;
   summary: string;
@@ -64,12 +65,13 @@ export const brand = {
   name: "BeezOps",
   legalName: "BeezOps LLC",
   tagline: "AI-native product builders",
+  url: "https://www.beezops.ai",
   description:
     "BeezOps provides product builders who use AI to move fast without breaking things: AI engineers, solution architects, platform engineers and DevOps specialists. We also build our own AI products.",
 };
 
 export const navLinks: NavLink[] = [
-  { label: "Builders", href: "/#builders" },
+  { label: "Hire", href: "/hire" },
   { label: "How we build", href: "/#approach" },
   { label: "Services", href: "/#services" },
   { label: "Products", href: "/#products" },
@@ -107,18 +109,21 @@ export const capabilities: string[] = [
 
 export const roles: Role[] = [
   {
+    slug: "ai-engineers",
     title: "AI Engineer",
     summary:
       "Builds LLM applications, agents and retrieval pipelines, and the evals that prove they work.",
     focus: ["Agents & tool use", "RAG", "Evals", "Python / TypeScript"],
   },
   {
+    slug: "ai-solution-architects",
     title: "AI Solution Architect",
     summary:
       "Designs end-to-end AI systems: model choice, data flows, security boundaries and unit economics.",
     focus: ["System design", "Model selection", "Security review", "Cost modelling"],
   },
   {
+    slug: "platform-engineers",
     title: "Platform Engineer",
     alias: "Systems Engineer",
     summary:
@@ -126,18 +131,21 @@ export const roles: Role[] = [
     focus: ["Kubernetes", "Infrastructure as code", "Model serving", "Developer platforms"],
   },
   {
+    slug: "devops-engineers",
     title: "DevOps & SRE Engineer",
     summary:
       "Keeps delivery fast and production calm with pipelines, observability and incident response.",
     focus: ["CI/CD", "Observability", "Reliability", "FinOps"],
   },
   {
+    slug: "data-engineers",
     title: "Data Engineer",
     summary:
       "Gets the right data to models reliably, through pipelines, warehouses and data-quality checks built for AI use.",
     focus: ["Pipelines", "Streaming", "Data quality", "Warehouses"],
   },
   {
+    slug: "llmops-engineers",
     title: "ML / LLMOps Engineer",
     summary:
       "Runs models in production: fine-tuning, serving, evaluation harnesses, and drift and cost monitoring.",
