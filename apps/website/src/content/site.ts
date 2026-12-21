@@ -330,7 +330,20 @@ export const products: Product[] = [
   },
 ];
 
-export const customers: Customer[] = [];
+export const customers: Customer[] = [
+  {
+    name: "24x7Systems",
+    summary:
+      "IT services and consulting firm in Roswell, Georgia, delivering cloud, security, data and custom software for public and private sector clients.",
+    href: "https://24x7systems.com/",
+  },
+  {
+    name: "WAISL Digital",
+    summary:
+      "Digital transformation company building AI, analytics and operations technology for airports, transport, energy and smart cities.",
+    href: "https://www.waisldigital.com/",
+  },
+];
 
 export const hireRequest = {
   title: "Tell us what you need.",

@@ -213,7 +213,9 @@ export function HireRequestForm({ mailto }: HireRequestFormProps) {
           {pending ? "Sending…" : "Send request"}
           {pending ? null : <span aria-hidden="true">→</span>}
         </button>
-        <p>We only use these details to reply to your request.</p>
+        <p>
+          We only use these details to reply to your request. <a href="/privacy">Privacy policy</a>
+        </p>
       </div>
     </form>
   );

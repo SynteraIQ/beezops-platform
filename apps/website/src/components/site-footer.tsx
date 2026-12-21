@@ -34,7 +34,10 @@ export function SiteFooter() {
         <span>
           © {year} {brand.legalName}
         </span>
-        <span>Move fast without breaking things</span>
+        <span className="footer-legal-links">
+          <a href="/privacy">Privacy</a>
+          <span>Move fast without breaking things</span>
+        </span>
       </div>
     </footer>
   );
