@@ -33,6 +33,11 @@ export type Step = {
   summary: string;
 };
 
+export type Faq = {
+  question: string;
+  answer: string;
+};
+
 export type PodMember = {
   role: string;
   count: number;
@@ -245,6 +250,57 @@ export const engagementModels: EngagementModel[] = [
     summary:
       "We run, monitor and improve your agents and platform after launch, with clear service levels and regular reviews.",
     bestFor: "Organisations that want outcomes without growing headcount.",
+  },
+];
+
+export const gettingStarted: Step[] = [
+  {
+    title: "Book a call",
+    summary:
+      "A 30-minute conversation about what you're building, your stack and your timeline. No preparation needed and no obligation.",
+  },
+  {
+    title: "Meet your team",
+    summary:
+      "Within a few days we propose the builders and the engagement model that fit, with a first milestone and a written scope.",
+  },
+  {
+    title: "Ship a first sprint",
+    summary:
+      "Start with a short, focused sprint against that milestone. You see working software early and decide how to continue from there.",
+  },
+];
+
+export const faqs: Faq[] = [
+  {
+    question: "What kind of work do you take on?",
+    answer:
+      "Products and workflows where AI is part of the build: agents, retrieval and LLM features, plus the platform, data and DevOps work that gets them safely into production.",
+  },
+  {
+    question: "Can we start small?",
+    answer:
+      "Yes. Many clients start with an Advisory Sprint or a single embedded builder, then grow into a Product Pod once the first milestone lands.",
+  },
+  {
+    question: "How quickly can builders start?",
+    answer:
+      "It depends on the roles and the size of the team. We confirm a start date on the first call and in the written scope.",
+  },
+  {
+    question: "What does it cost?",
+    answer:
+      "Pricing depends on the engagement model and team size. After the first call we send a written proposal for the first sprint, so you know the cost before you commit.",
+  },
+  {
+    question: "How do you keep fast work from breaking things?",
+    answer:
+      "Every engagement uses the same guardrails: evals before release, risk-aware code review, observability from day one, and people who own each decision.",
+  },
+  {
+    question: "Do you work inside our team and tools?",
+    answer:
+      "Yes. Builders join your repositories, rituals and communication channels, and document as they go so your team can own the work afterwards.",
   },
 ];
 
