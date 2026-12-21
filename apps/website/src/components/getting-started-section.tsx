@@ -1,12 +1,16 @@
 import { contactHref, gettingStarted } from "../content/site";
 import { SectionHeading } from "./section-heading";
 
-export function GettingStartedSection() {
+type GettingStartedSectionProps = {
+  numbered?: boolean;
+};
+
+export function GettingStartedSection({ numbered = true }: GettingStartedSectionProps) {
   return (
     <section className="section section-alt" id="start">
       <div className="container">
         <SectionHeading
-          index="06"
+          index={numbered ? "06" : undefined}
           kicker="Getting started"
           title="Three steps to your first sprint."
           lede="No long sales cycle. One conversation, a clear proposal, then working software."
