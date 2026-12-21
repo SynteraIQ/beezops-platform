@@ -3,13 +3,13 @@ import { SectionHeading } from "./section-heading";
 
 export function TalentSection() {
   return (
-    <section className="section section-alt" id="talent">
+    <section className="section section-alt" id="builders">
       <div className="container">
         <SectionHeading
-          index="02"
-          kicker="Talent"
-          title="The engineers AI programmes actually need."
-          lede="Add individual specialists or a complete team. Every engineer is experienced in production systems and works in an AI-native way."
+          index="01"
+          kicker="Builders"
+          title="Product builders who ship with AI, and ship safely."
+          lede="Add individual builders or a complete product pod. Every engineer uses AI to work faster and brings the production habits that keep that speed from turning into incidents."
         />
         <div className="role-grid">
           {roles.map((role) => (

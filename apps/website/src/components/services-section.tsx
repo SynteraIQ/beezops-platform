@@ -3,10 +3,10 @@ import { SectionHeading } from "./section-heading";
 
 export function ServicesSection() {
   return (
-    <section className="section" id="services">
+    <section className="section section-alt" id="services">
       <div className="container">
         <SectionHeading
-          index="01"
+          index="03"
           kicker="Consulting services"
           title="From first use case to a platform that runs it."
           lede="We work across the whole stack AI needs in production: strategy, engineering, data, platform, operations and governance."

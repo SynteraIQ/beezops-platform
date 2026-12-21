@@ -1,5 +1,5 @@
 type SectionHeadingProps = {
-  index: string;
+  index?: string;
   kicker: string;
   title: string;
   lede?: string;
@@ -9,7 +9,7 @@ export function SectionHeading({ index, kicker, title, lede }: SectionHeadingPro
   return (
     <header className="section-heading">
       <p className="kicker">
-        <span className="kicker-index">{index}</span>
+        {index ? <span className="kicker-index">{index}</span> : null}
         <span className="kicker-line" />
         {kicker}
       </p>

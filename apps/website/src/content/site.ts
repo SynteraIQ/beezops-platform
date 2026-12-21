@@ -23,13 +23,8 @@ export type EngagementModel = {
   bestFor: string;
 };
 
-export type PlatformCapability = {
+export type Guardrail = {
   title: string;
-  summary: string;
-};
-
-export type Solution = {
-  name: string;
   summary: string;
 };
 
@@ -44,28 +39,47 @@ export type PodMember = {
   focus: string;
 };
 
+export type ProductStatus = "Live" | "In development";
+
+export type Product = {
+  name: string;
+  status: ProductStatus;
+  tagline: string;
+  summary: string;
+  href?: string;
+};
+
+export type Customer = {
+  name: string;
+  summary: string;
+  href?: string;
+};
+
 export const brand = {
   name: "BeezOps",
-  tagline: "AI-native consulting & platform",
+  legalName: "BeezOps LLC",
+  tagline: "AI-native product builders",
   description:
-    "BeezOps is an AI-native consulting and platform company. We provide AI engineers, AI solution architects, platform engineers and DevOps specialists, and we bring our own platform, so teams ship production AI faster.",
+    "BeezOps provides product builders who use AI to move fast without breaking things: AI engineers, solution architects, platform engineers and DevOps specialists. We also build our own AI products.",
 };
 
 export const navLinks: NavLink[] = [
-  { label: "Services", href: "#services" },
-  { label: "Talent", href: "#talent" },
-  { label: "Engagements", href: "#engagements" },
-  { label: "Platform", href: "#platform" },
-  { label: "Approach", href: "#approach" },
+  { label: "Builders", href: "/#builders" },
+  { label: "How we build", href: "/#approach" },
+  { label: "Services", href: "/#services" },
+  { label: "Products", href: "/#products" },
+  { label: "Blog", href: "/blog" },
 ];
 
+export const contactHref = "/#contact";
+
 export const hero = {
-  eyebrow: "AI-native consulting & platform",
-  title: "Engineers who put AI",
-  titleEmphasis: "into production.",
-  lede: "We embed AI engineers, solution architects, platform engineers and DevOps specialists in your team. We also bring a working platform, so your first sprint starts with running software instead of an empty repo.",
-  primaryCta: { label: "Plan an engagement", href: "#contact" },
-  secondaryCta: { label: "Explore roles", href: "#talent" },
+  eyebrow: "AI-native product builders",
+  title: "Move fast",
+  titleEmphasis: "without breaking things.",
+  lede: "Every team can now ship faster with AI. Few can do it safely. BeezOps provides product builders who pair AI-speed delivery with the engineering discipline that keeps production stable, and we keep building products of our own.",
+  primaryCta: { label: "Talk to us", href: contactHref },
+  secondaryCta: { label: "Meet the builders", href: "/#builders" },
 };
 
 export const examplePod: PodMember[] = [
@@ -84,45 +98,6 @@ export const capabilities: string[] = [
   "AWS · Azure · GCP",
   "MLOps / LLMOps",
   "AI governance",
-];
-
-export const services: Service[] = [
-  {
-    title: "AI Strategy & Readiness",
-    summary:
-      "Find the use cases worth building, check your data and systems are ready for them, and leave with a roadmap your team can actually execute.",
-    outcomes: ["Use-case portfolio & ROI", "Data readiness review", "Build vs. buy decisions"],
-  },
-  {
-    title: "Agentic & GenAI Engineering",
-    summary:
-      "Agents, copilots and workflow automation built on current models, with tool use, memory and human approval steps where they matter.",
-    outcomes: ["Production agents", "Human-in-the-loop flows", "Tool & API integration"],
-  },
-  {
-    title: "Data, RAG & Knowledge",
-    summary:
-      "Ingestion, document extraction and retrieval pipelines that give models the right context, grounded in your own sources.",
-    outcomes: ["Document extraction", "Vector & graph retrieval", "Source-grounded answers"],
-  },
-  {
-    title: "Platform Engineering",
-    summary:
-      "The internal platform that AI workloads run on: golden paths, multi-tenant foundations, model gateways and secure connectors.",
-    outcomes: ["Internal developer platform", "Model & tool gateways", "Multi-tenant foundations"],
-  },
-  {
-    title: "DevOps, MLOps & LLMOps",
-    summary:
-      "CI/CD for code, prompts and models. Evaluation pipelines, release gates, and monitoring for quality, latency and spend.",
-    outcomes: ["Eval-gated releases", "Prompt & model versioning", "Cost & latency monitoring"],
-  },
-  {
-    title: "AI Governance & Security",
-    summary:
-      "Access control, audit trails, PII handling and policy guardrails, designed in from day one rather than bolted on before an audit.",
-    outcomes: ["RBAC & tenant isolation", "Full audit trails", "Red-teaming & guardrails"],
-  },
 ];
 
 export const roles: Role[] = [
@@ -165,6 +140,83 @@ export const roles: Role[] = [
   },
 ];
 
+export const guardrails: Guardrail[] = [
+  {
+    title: "Evals before release",
+    summary: "Every AI feature ships with an evaluation suite, and releases are gated on it like tests.",
+  },
+  {
+    title: "Risk-aware review",
+    summary: "Changes are checked against what broke before. It is the same idea behind our product Red Zone.",
+  },
+  {
+    title: "Observability from day one",
+    summary: "Quality, latency and cost are measured in production from the first release, not after an incident.",
+  },
+  {
+    title: "People own the decisions",
+    summary: "AI drafts, explores and accelerates. Engineers review, approve and stay accountable for what ships.",
+  },
+];
+
+export const approach: Step[] = [
+  {
+    title: "Discover",
+    summary: "Map the workflow, the data and the constraints. Agree what success looks like and how we will measure it.",
+  },
+  {
+    title: "Prototype",
+    summary: "Build a working slice against real data, with evals from the first day.",
+  },
+  {
+    title: "Productionize",
+    summary: "Harden security, observability, cost controls and release gates, then roll out in stages.",
+  },
+  {
+    title: "Operate & transfer",
+    summary: "Run it with you, improve it from real usage, and hand over the runbooks and the skills.",
+  },
+];
+
+export const services: Service[] = [
+  {
+    title: "AI Strategy & Readiness",
+    summary:
+      "Find the use cases worth building, check your data and systems are ready for them, and leave with a roadmap your team can actually execute.",
+    outcomes: ["Use-case portfolio & ROI", "Data readiness review", "Build vs. buy decisions"],
+  },
+  {
+    title: "Agentic & GenAI Engineering",
+    summary:
+      "Agents, copilots and workflow automation built on current models, with tool use, memory and human approval steps where they matter.",
+    outcomes: ["Production agents", "Human-in-the-loop flows", "Tool & API integration"],
+  },
+  {
+    title: "Data, RAG & Knowledge",
+    summary:
+      "Ingestion, document extraction and retrieval pipelines that give models the right context, grounded in your own sources.",
+    outcomes: ["Document extraction", "Vector & graph retrieval", "Source-grounded answers"],
+  },
+  {
+    title: "Platform Engineering",
+    summary:
+      "The internal platform that AI workloads run on: golden paths, multi-tenant foundations, model gateways and secure connectors.",
+    outcomes: ["Internal developer platform", "Model & tool gateways", "Multi-tenant foundations"],
+  },
+  {
+    title: "DevOps, MLOps & LLMOps",
+    summary:
+      "CI/CD for code, prompts and models. Evaluation pipelines, release gates, and monitoring for quality, latency and spend.",
+    outcomes: ["Eval-gated releases", "Prompt & model versioning", "Cost & latency monitoring"],
+  },
+  {
+    title: "AI Governance & Security",
+    summary:
+      "Access control, audit trails, PII handling and policy guardrails, designed in from day one rather than bolted on before an audit.",
+    outcomes: ["RBAC & tenant isolation", "Full audit trails", "Red-teaming & guardrails"],
+  },
+];
+
 export const engagementModels: EngagementModel[] = [
   {
     name: "Advisory Sprint",
@@ -174,14 +226,14 @@ export const engagementModels: EngagementModel[] = [
     bestFor: "Teams deciding where AI fits and what to build first.",
   },
   {
-    name: "Delivery Pod",
+    name: "Product Pod",
     shape: "Cross-functional squad",
     summary:
       "A self-contained team of architect, AI, platform and DevOps engineers that owns an outcome from prototype to production.",
     bestFor: "A defined product or workflow you want shipped.",
   },
   {
-    name: "Embedded Engineers",
+    name: "Embedded Builders",
     shape: "Individual specialists",
     summary:
       "AI, platform or DevOps engineers who join your team, your rituals and your repositories, and transfer skills as they go.",
@@ -196,64 +248,28 @@ export const engagementModels: EngagementModel[] = [
   },
 ];
 
-export const platformCapabilities: PlatformCapability[] = [
-  {
-    title: "Agent runtime & durable workflows",
-    summary: "Long-running, resumable agent runs with approval steps and full run history.",
-  },
-  {
-    title: "Connectors",
-    summary: "Managed OAuth connections to tools like Google Drive, GitHub, Slack and accounting systems.",
-  },
-  {
-    title: "Multi-tenant auth & audit",
-    summary: "Tenant isolation, role-based access, and a record of every action an agent takes.",
-  },
-  {
-    title: "Prompts, evals & learning",
-    summary: "Versioned prompts, evaluation suites, and agents that capture reviewer feedback and improve.",
-  },
-];
-
-export const solutions: Solution[] = [
-  {
-    name: "Finance Ops",
-    summary: "Invoice intake and extraction, client matching, and bank reconciliation workflows.",
-  },
+export const products: Product[] = [
   {
     name: "Red Zone",
-    summary: "Code-risk review that flags changes overlapping with past review concerns.",
+    status: "Live",
+    tagline: "Ship fast. Catch the risky change first.",
+    summary:
+      "Red Zone checks a code change against your repository's history: past review concerns, reverts and risky areas. Teams can move quickly and still see which changes deserve a closer look before they merge.",
+    href: "https://redzone.beezops.ai",
+  },
+  {
+    name: "Finance Ops",
+    status: "In development",
+    tagline: "AI agents for accounting teams.",
+    summary:
+      "Invoice intake and extraction, client matching and bank reconciliation, with every agent action recorded for review.",
   },
 ];
 
-export const approach: Step[] = [
-  {
-    title: "Discover",
-    summary: "Map the workflow, the data and the constraints. Agree what success looks like and how we will measure it.",
-  },
-  {
-    title: "Prototype",
-    summary: "Build a working slice on the BeezOps platform against real data, with evals from the first day.",
-  },
-  {
-    title: "Productionize",
-    summary: "Harden security, observability, cost controls and release gates, then roll out in stages.",
-  },
-  {
-    title: "Operate & transfer",
-    summary: "Run it with you, improve it from real usage, and hand over the runbooks and the skills.",
-  },
-];
-
-export const principles: string[] = [
-  "AI-native delivery: we use agents in our own engineering every day.",
-  "Working software over slideware, from the first sprint.",
-  "Senior engineers on every engagement.",
-  "Your code, your cloud, your IP.",
-];
+export const customers: Customer[] = [];
 
 export const contact = {
   title: "Tell us what you're building.",
-  lede: "Share the problem, your stack and your timeline. We'll suggest the right team shape and a first milestone.",
-  emailSubject: "Engagement enquiry",
+  lede: "Share the problem, your stack and your timeline. We'll suggest the right builders and a first milestone.",
+  emailSubject: "Enquiry from beezops.ai",
 };

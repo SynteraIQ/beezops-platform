@@ -1,8 +1,10 @@
 import { ApproachSection } from "../components/approach-section";
+import { BlogPreviewSection } from "../components/blog-preview-section";
 import { ContactSection } from "../components/contact-section";
+import { CustomersSection } from "../components/customers-section";
 import { EngagementsSection } from "../components/engagements-section";
 import { Hero } from "../components/hero";
-import { PlatformSection } from "../components/platform-section";
+import { ProductsSection } from "../components/products-section";
 import { ServicesSection } from "../components/services-section";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
@@ -14,11 +16,13 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <Hero />
-        <ServicesSection />
         <TalentSection />
-        <EngagementsSection />
-        <PlatformSection />
         <ApproachSection />
+        <ServicesSection />
+        <EngagementsSection />
+        <ProductsSection />
+        <CustomersSection />
+        <BlogPreviewSection />
         <ContactSection />
       </main>
       <SiteFooter />
