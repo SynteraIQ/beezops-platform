@@ -1,27 +1,33 @@
-import { contactMailto } from "../content/contact-email";
-import { contact, hero } from "../content/site";
+import { contactMailto, linkedInUrl } from "../content/links";
+import { brand, contact } from "../content/site";
 
 export function ContactSection() {
   const mailto = contactMailto();
+  const linkedIn = linkedInUrl();
 
   return (
     <section className="section contact" id="contact">
       <div className="container contact-inner">
         <p className="kicker">
           <span className="pulse" />
-          Start a conversation
+          Contact us
         </p>
         <h2>{contact.title}</h2>
         <p className="section-lede">{contact.lede}</p>
         <div className="hero-actions contact-actions">
           {mailto ? (
             <a className="button" href={mailto}>
-              {hero.primaryCta.label}
+              Email {brand.name}
               <span aria-hidden="true">→</span>
             </a>
           ) : null}
-          <a className="button button-ghost" href="#talent">
-            Browse roles
+          {linkedIn ? (
+            <a className="button button-ghost" href={linkedIn} target="_blank" rel="noopener">
+              Follow us on LinkedIn
+            </a>
+          ) : null}
+          <a className="button button-ghost" href="/#builders">
+            Meet the builders
           </a>
         </div>
       </div>

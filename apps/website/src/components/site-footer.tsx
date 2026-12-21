@@ -1,14 +1,16 @@
+import { linkedInUrl } from "../content/links";
 import { brand, navLinks } from "../content/site";
 import { BrandMark } from "./brand-mark";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const linkedIn = linkedInUrl();
 
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-brand">
-          <a className="brand" href="#top">
+          <a className="brand" href="/">
             <BrandMark />
             <span>{brand.name}</span>
           </a>
@@ -20,11 +22,19 @@ export function SiteFooter() {
               {link.label}
             </a>
           ))}
+          <a href="/#contact">Contact</a>
+          {linkedIn ? (
+            <a href={linkedIn} target="_blank" rel="noopener">
+              LinkedIn
+            </a>
+          ) : null}
         </nav>
       </div>
       <div className="container footer-legal mono">
-        <span>© {year} {brand.name}</span>
-        <span>Built AI-native</span>
+        <span>
+          © {year} {brand.legalName}
+        </span>
+        <span>Move fast without breaking things</span>
       </div>
     </footer>
   );

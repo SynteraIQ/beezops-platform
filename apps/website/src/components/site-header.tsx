@@ -1,11 +1,11 @@
-import { brand, hero, navLinks } from "../content/site";
+import { brand, contactHref, navLinks } from "../content/site";
 import { BrandMark } from "./brand-mark";
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a className="brand" href="#top" aria-label={`${brand.name} home`}>
+        <a className="brand" href="/" aria-label={`${brand.name} home`}>
           <BrandMark />
           <span>{brand.name}</span>
         </a>
@@ -16,8 +16,8 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a className="button button-small header-cta" href={hero.primaryCta.href}>
-          {hero.primaryCta.label}
+        <a className="button button-small header-cta" href={contactHref}>
+          Talk to us
         </a>
         <details className="mobile-nav">
           <summary aria-label="Open menu">
@@ -30,8 +30,8 @@ export function SiteHeader() {
                 {link.label}
               </a>
             ))}
-            <a className="button" href={hero.primaryCta.href}>
-              {hero.primaryCta.label}
+            <a className="button" href={contactHref}>
+              Talk to us
             </a>
           </nav>
         </details>

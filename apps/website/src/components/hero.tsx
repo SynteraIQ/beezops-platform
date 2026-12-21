@@ -26,9 +26,9 @@ export function Hero() {
           </div>
         </div>
 
-        <aside className="pod-card" aria-label="Example delivery pod">
+        <aside className="pod-card" aria-label="Example product pod">
           <div className="pod-card-header">
-            <span className="mono">Delivery pod · example</span>
+            <span className="mono">Product pod · example</span>
             <span className="pod-status">
               <i />
               Ready to staff
