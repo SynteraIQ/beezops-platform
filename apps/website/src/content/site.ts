@@ -77,16 +77,16 @@ export const hero = {
   eyebrow: "AI-native product builders",
   title: "Move fast",
   titleEmphasis: "without breaking things.",
-  lede: "AI engineers, architects and platform builders who ship fast and keep production stable.",
+  lede: "AI product engineers, designers and platform builders who ship fast and keep production stable.",
   primaryCta: { label: "Talk to us", href: contactHref },
   secondaryCta: { label: "Meet the builders", href: "/#builders" },
 };
 
 export const examplePod: PodMember[] = [
-  { role: "AI Solution Architect", count: 1, focus: "Architecture, guardrails, cost model" },
+  { role: "AI Product Engineer", count: 1, focus: "Scope, prototype, ship" },
   { role: "AI Engineer", count: 2, focus: "Agents, RAG, evals" },
-  { role: "Platform Engineer", count: 1, focus: "Kubernetes, IaC, model gateway" },
-  { role: "DevOps / SRE", count: 1, focus: "CI/CD, observability, on-call" },
+  { role: "AI Platform Engineer", count: 1, focus: "Infrastructure, model gateway" },
+  { role: "AI DevOps Engineer", count: 1, focus: "CI/CD, observability, on-call" },
 ];
 
 export const capabilities: string[] = [
@@ -102,47 +102,40 @@ export const capabilities: string[] = [
 
 export const roles: Role[] = [
   {
+    slug: "ai-product-engineers",
+    title: "AI Product Engineer",
+    summary: "Turns a product idea into a shipped AI feature, from user problem to production.",
+    focus: ["Product discovery", "Prototyping", "LLM features", "Shipping"],
+  },
+  {
     slug: "ai-engineers",
     title: "AI Engineer",
-    summary:
-      "Builds LLM applications, agents and retrieval pipelines, and the evals that prove they work.",
+    summary: "Builds agents, retrieval and LLM features, and the evals that prove they work.",
     focus: ["Agents & tool use", "RAG", "Evals", "Python / TypeScript"],
   },
   {
-    slug: "ai-solution-architects",
-    title: "AI Solution Architect",
-    summary:
-      "Designs end-to-end AI systems: model choice, data flows, security boundaries and unit economics.",
-    focus: ["System design", "Model selection", "Security review", "Cost modelling"],
+    slug: "ai-full-stack-engineers",
+    title: "AI Full Stack Engineer",
+    summary: "Builds the whole feature: interface, API, data and the model calls in between.",
+    focus: ["React / Next.js", "APIs", "Databases", "LLM integration"],
   },
   {
-    slug: "platform-engineers",
-    title: "Platform Engineer",
-    alias: "Systems Engineer",
-    summary:
-      "Builds the paved road AI teams ship on: compute, networking, gateways and self-service tooling.",
-    focus: ["Kubernetes", "Infrastructure as code", "Model serving", "Developer platforms"],
+    slug: "ai-ux-designers",
+    title: "AI UX Designer",
+    summary: "Designs AI experiences people trust: clear inputs, honest outputs, easy recovery.",
+    focus: ["Interaction design", "Prototyping", "User research", "Design systems"],
   },
   {
-    slug: "devops-engineers",
-    title: "DevOps & SRE Engineer",
-    summary:
-      "Keeps delivery fast and production calm with pipelines, observability and incident response.",
-    focus: ["CI/CD", "Observability", "Reliability", "FinOps"],
+    slug: "ai-platform-engineers",
+    title: "AI Platform Engineer",
+    summary: "Builds the paved road AI teams ship on: infrastructure, gateways and tooling.",
+    focus: ["Kubernetes", "Infrastructure as code", "Model gateways", "Developer platforms"],
   },
   {
-    slug: "data-engineers",
-    title: "Data Engineer",
-    summary:
-      "Gets the right data to models reliably, through pipelines, warehouses and data-quality checks built for AI use.",
-    focus: ["Pipelines", "Streaming", "Data quality", "Warehouses"],
-  },
-  {
-    slug: "llmops-engineers",
-    title: "ML / LLMOps Engineer",
-    summary:
-      "Runs models in production: fine-tuning, serving, evaluation harnesses, and drift and cost monitoring.",
-    focus: ["Fine-tuning", "Serving", "Eval harnesses", "Drift monitoring"],
+    slug: "ai-devops-engineers",
+    title: "AI DevOps Engineer",
+    summary: "Keeps delivery fast and production calm with pipelines, observability and on-call.",
+    focus: ["CI/CD", "Observability", "Reliability", "Cost tracking"],
   },
 ];
 

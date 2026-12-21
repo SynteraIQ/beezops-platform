@@ -6,7 +6,7 @@ import { SiteHeader } from "../../components/site-header";
 import { brand, contactHref, roles } from "../../content/site";
 
 const description =
-  "Hire AI engineers, AI solution architects, platform engineers, DevOps and SRE, data and LLMOps engineers from BeezOps: product builders who use AI to move fast without breaking things.";
+  "Hire AI product engineers, AI engineers, full stack engineers, UX designers, platform and DevOps engineers from BeezOps: product builders who use AI to move fast without breaking things.";
 
 export const metadata: Metadata = {
   title: `Hire AI product builders | ${brand.name}`,

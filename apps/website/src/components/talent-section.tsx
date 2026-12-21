@@ -1,5 +1,4 @@
 import { roles } from "../content/site";
-import { RoleCard } from "./role-card";
 import { SectionHeading } from "./section-heading";
 
 export function TalentSection() {
@@ -12,11 +11,16 @@ export function TalentSection() {
           title="Product builders who ship with AI, and ship safely."
           lede="One specialist or a full product pod."
         />
-        <div className="role-grid">
+        <ul className="role-list">
           {roles.map((role) => (
-            <RoleCard key={role.slug} role={role} />
+            <li key={role.slug}>
+              <a href={`/hire/${role.slug}`}>
+                {role.title}
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -19,6 +19,37 @@ export type HirePage = {
 
 export const hirePages: HirePage[] = [
   {
+    roleSlug: "ai-product-engineers",
+    plural: "AI Product Engineers",
+    noun: "AI product engineers",
+    headline: "Hire AI product engineers who turn ideas into shipped AI features.",
+    lede: "BeezOps AI product engineers own a feature end to end: they work out the user problem, prototype fast, and ship something that holds up in production.",
+    responsibilities: [
+      "Turn a product idea into a small, testable first release",
+      "Prototype with real models and real data in days, not weeks",
+      "Decide where AI helps and where plain software is better",
+      "Ship to production with evals, monitoring and a rollback plan",
+      "Measure whether users actually get value, then iterate",
+    ],
+    skills: [
+      { label: "Product", items: ["Discovery", "Scoping", "Metrics", "User feedback"] },
+      { label: "Build", items: ["TypeScript", "Python", "Next.js", "LLM APIs"] },
+      { label: "Quality", items: ["Evals", "Feature flags", "Observability"] },
+    ],
+    goodFit: [
+      "You have an AI idea but no one to own it from start to finish",
+      "Prototypes keep getting built but never reach users",
+      "You want a small team that moves fast without a long spec",
+    ],
+    faqs: [
+      {
+        question: "How is an AI product engineer different from an AI engineer?",
+        answer:
+          "An AI engineer goes deep on models, retrieval and evals. An AI product engineer owns the whole feature, including what to build and whether it works for users.",
+      },
+    ],
+  },
+  {
     roleSlug: "ai-engineers",
     plural: "AI Engineers",
     noun: "AI engineers",
@@ -56,47 +87,71 @@ export const hirePages: HirePage[] = [
     ],
   },
   {
-    roleSlug: "ai-solution-architects",
-    plural: "AI Solution Architects",
-    noun: "AI solution architects",
-    headline: "Hire AI solution architects who make the big decisions early, and right.",
-    lede: "BeezOps architects design end-to-end AI systems: which models, where the data flows, what the security boundaries are, and what it will cost to run.",
+    roleSlug: "ai-full-stack-engineers",
+    plural: "AI Full Stack Engineers",
+    noun: "AI full stack engineers",
+    headline: "Hire AI full stack engineers who build the whole feature, not just the model call.",
+    lede: "BeezOps AI full stack engineers build the interface, the API, the data and the model calls in between, so an AI feature works as one product.",
     responsibilities: [
-      "Assess use cases and decide what to build first",
-      "Design target architecture for AI features and platforms",
-      "Choose models and hosting with clear cost models",
-      "Define security, privacy and data-handling boundaries",
-      "Review designs and code as the build progresses",
+      "Build web interfaces for chat, search, review and approval flows",
+      "Design APIs and data models around AI features",
+      "Stream model output and handle slow or failed responses well",
+      "Add auth, rate limits and audit logs around model use",
+      "Write tests across the stack, including evals for the AI parts",
     ],
     skills: [
-      { label: "Architecture", items: ["System design", "Event-driven systems", "API design", "Multi-tenant SaaS"] },
-      { label: "AI", items: ["Model selection", "RAG design", "Agent architecture", "Evaluation strategy"] },
-      { label: "Cloud", items: ["AWS", "Azure", "GCP", "Kubernetes"] },
-      { label: "Governance", items: ["Security review", "Data privacy", "Cost modelling"] },
+      { label: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind"] },
+      { label: "Backend", items: ["Node.js", "Python", "Postgres", "Queues"] },
+      { label: "AI", items: ["LLM APIs", "Streaming", "Tool calling", "Vector search"] },
     ],
     goodFit: [
-      "You're deciding where AI fits in your product or operations",
-      "You need a second opinion before committing to a design or vendor",
-      "Costs or reliability of an existing AI system are getting out of hand",
+      "Your AI feature needs a real product around it",
+      "Frontend and backend teams keep waiting on each other",
+      "You need one engineer who can ship a feature alone",
     ],
     faqs: [
       {
-        question: "Is this a one-off review or ongoing work?",
-        answer:
-          "Either. Many clients start with a short Advisory Sprint that ends in an architecture and roadmap, then keep the architect involved through the build.",
-      },
-      {
-        question: "Will the architect also write code?",
-        answer: "Yes, where it helps. Our architects build prototypes and review pull requests, not just diagrams.",
+        question: "Which stacks do you work in?",
+        answer: "Mostly TypeScript and Python, with React and Next.js on the frontend. We work in your stack and repositories.",
       },
     ],
   },
   {
-    roleSlug: "platform-engineers",
-    plural: "Platform Engineers",
-    noun: "platform engineers",
-    headline: "Hire platform engineers who build the paved road your teams ship on.",
-    lede: "BeezOps platform engineers, also called systems engineers, build the infrastructure and self-service tooling that lets product teams ship AI features quickly and safely.",
+    roleSlug: "ai-ux-designers",
+    plural: "AI UX Designers",
+    noun: "AI UX designers",
+    headline: "Hire AI UX designers who make AI features people trust and use.",
+    lede: "BeezOps AI UX designers design how people work with AI: what they ask, what they see back, and how they fix it when the model gets it wrong.",
+    responsibilities: [
+      "Design prompts, inputs and results people understand",
+      "Show confidence, sources and limits honestly",
+      "Design review, edit and undo flows for AI output",
+      "Prototype and test with real users and real model output",
+      "Keep AI features consistent with your design system",
+    ],
+    skills: [
+      { label: "Design", items: ["Interaction design", "Figma", "Prototyping", "Design systems"] },
+      { label: "Research", items: ["User interviews", "Usability testing", "Analytics"] },
+      { label: "AI", items: ["Conversational UX", "Human-in-the-loop", "Error states"] },
+    ],
+    goodFit: [
+      "Users try your AI feature once and don't come back",
+      "Your product needs a review or approval step for AI output",
+      "You're adding AI to an existing product and want it to feel native",
+    ],
+    faqs: [
+      {
+        question: "Do your designers work with engineers?",
+        answer: "Yes. They prototype with real model output and work alongside the engineers building the feature.",
+      },
+    ],
+  },
+  {
+    roleSlug: "ai-platform-engineers",
+    plural: "AI Platform Engineers",
+    noun: "AI platform engineers",
+    headline: "Hire AI platform engineers who build the paved road your teams ship on.",
+    lede: "BeezOps AI platform engineers build the infrastructure and self-service tooling that lets product teams ship AI features quickly and safely.",
     responsibilities: [
       "Build and run Kubernetes and cloud infrastructure as code",
       "Set up model gateways, serving and secrets management",
@@ -121,18 +176,18 @@ export const hirePages: HirePage[] = [
         answer: "Yes. We work in your accounts and with your providers, and everything we build is defined as code you own.",
       },
       {
-        question: "What's the difference between a platform engineer and a DevOps engineer?",
+        question: "What's the difference between an AI platform engineer and an AI DevOps engineer?",
         answer:
-          "Platform engineers build the shared foundation and tooling. DevOps and SRE engineers focus on delivery pipelines, reliability and operations. Many teams need both.",
+          "Platform engineers build the shared foundation and tooling. DevOps engineers focus on delivery pipelines, reliability and operations. Many teams need both.",
       },
     ],
   },
   {
-    roleSlug: "devops-engineers",
-    plural: "DevOps & SRE Engineers",
-    noun: "DevOps and SRE engineers",
-    headline: "Hire DevOps and SRE engineers who keep delivery fast and production calm.",
-    lede: "BeezOps DevOps and SRE engineers build the pipelines, observability and incident practices that let teams release often without waking up at night.",
+    roleSlug: "ai-devops-engineers",
+    plural: "AI DevOps Engineers",
+    noun: "AI DevOps engineers",
+    headline: "Hire AI DevOps engineers who keep delivery fast and production calm.",
+    lede: "BeezOps AI DevOps engineers build the pipelines, observability and incident practices that let teams release often without waking up at night.",
     responsibilities: [
       "Build CI/CD pipelines with tests and release gates",
       "Set up logging, metrics, tracing and alerting",
@@ -159,69 +214,6 @@ export const hirePages: HirePage[] = [
       {
         question: "Do you replace our existing tools?",
         answer: "Only when it's worth it. We usually improve what you already run before suggesting anything new.",
-      },
-    ],
-  },
-  {
-    roleSlug: "data-engineers",
-    plural: "Data Engineers",
-    noun: "data engineers",
-    headline: "Hire data engineers who get the right data to your models, reliably.",
-    lede: "BeezOps data engineers build the pipelines, warehouses and quality checks that AI features depend on, so models answer from accurate, current data.",
-    responsibilities: [
-      "Build batch and streaming pipelines",
-      "Prepare and index data for retrieval and fine-tuning",
-      "Model data in warehouses and lakehouses",
-      "Add data-quality checks and lineage",
-      "Handle sensitive data with the right access controls",
-    ],
-    skills: [
-      { label: "Pipelines", items: ["Airflow", "dbt", "Kafka", "Spark"] },
-      { label: "Storage", items: ["Postgres", "Snowflake", "BigQuery", "Databricks"] },
-      { label: "AI data", items: ["Document parsing", "Embedding pipelines", "Dataset curation"] },
-      { label: "Quality", items: ["Data contracts", "Validation", "Lineage"] },
-    ],
-    goodFit: [
-      "Your AI answers are only as good as messy source data",
-      "Data lives in many systems and nobody trusts the numbers",
-      "You need to prepare data for retrieval or fine-tuning",
-    ],
-    faqs: [
-      {
-        question: "Can you work with sensitive or regulated data?",
-        answer: "Yes. We design access controls and data handling with you up front, and keep data inside your environment.",
-      },
-    ],
-  },
-  {
-    roleSlug: "llmops-engineers",
-    plural: "ML & LLMOps Engineers",
-    noun: "ML and LLMOps engineers",
-    headline: "Hire ML and LLMOps engineers who keep models working after launch.",
-    lede: "BeezOps ML and LLMOps engineers run models in production: fine-tuning, serving, evaluation and monitoring for drift and cost.",
-    responsibilities: [
-      "Fine-tune and evaluate models for your use case",
-      "Deploy and scale model serving",
-      "Build evaluation harnesses that run on every change",
-      "Monitor quality, drift, latency and cost",
-      "Manage model and prompt versions",
-    ],
-    skills: [
-      { label: "Training", items: ["Fine-tuning", "LoRA", "Distillation", "Dataset curation"] },
-      { label: "Serving", items: ["vLLM", "Triton", "Batching", "Caching"] },
-      { label: "Evaluation", items: ["Eval harnesses", "A/B testing", "Regression suites"] },
-      { label: "Operations", items: ["MLflow", "Weights & Biases", "Drift monitoring", "Cost tracking"] },
-    ],
-    goodFit: [
-      "You're running your own or open-weight models",
-      "Model quality changes and you can't tell when or why",
-      "You want to cut inference cost without losing quality",
-    ],
-    faqs: [
-      {
-        question: "Do we need our own models to need LLMOps?",
-        answer:
-          "No. Teams using hosted models still need evaluation, prompt versioning and cost and quality monitoring. That's LLMOps too.",
       },
     ],
   },
