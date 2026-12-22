@@ -206,6 +206,29 @@ export const gettingStarted: Step[] = [
   },
 ];
 
+export const hiringSteps: Step[] = [
+  {
+    title: "Tell us the role",
+    summary: "The skills, hours and start date you need.",
+  },
+  {
+    title: "Meet the engineer",
+    summary: "We introduce one or two engineers. You interview and choose.",
+  },
+  {
+    title: "Sign the agreement",
+    summary: "A one-page cover page with the rate, hours and start date.",
+  },
+  {
+    title: "They join your team",
+    summary: "Your repos, tools and standups, from day one.",
+  },
+  {
+    title: "One monthly invoice",
+    summary: "Approve hours each month. End any time with two weeks' notice.",
+  },
+];
+
 export const faqs: Faq[] = [
   {
     question: "What kind of work do you take on?",

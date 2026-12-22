@@ -274,6 +274,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Hire pages */
 .role-card-link { color: inherit; text-decoration: none; }
+.hiring-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.hiring-steps li { display: grid; align-content: start; gap: 8px; padding: 24px 24px 8px 0; }
+.hiring-steps li + li { padding-left: 24px; border-left: 1px solid var(--rule); }
+.hiring-steps .mono { color: var(--honey-text); font-size: 12px; }
+.hiring-steps h3 { font-size: 18px; letter-spacing: -.01em; }
+.hiring-steps p { color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+@media (max-width: 900px) {
+  .hiring-steps { grid-template-columns: 1fr; }
+  .hiring-steps li, .hiring-steps li + li { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+}
 .role-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .role-list a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 22px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); color: var(--ink); font-size: 18px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; transition: border-color .15s ease; }
 .role-list a span { color: var(--muted); font-weight: 400; transition: color .15s ease, transform .15s ease; }

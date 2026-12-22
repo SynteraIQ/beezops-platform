@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GettingStartedSection } from "../../components/getting-started-section";
+import { HowHiringWorksSection } from "../../components/how-hiring-works-section";
 import { RoleCard } from "../../components/role-card";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteHeader } from "../../components/site-header";
@@ -34,7 +34,7 @@ export default function HirePage() {
               <a className="button" href={contactHref}>
                 Talk to us <span aria-hidden="true">→</span>
               </a>
-              <a className="button button-ghost" href="#start">
+              <a className="button button-ghost" href="#how-it-works">
                 How it works
               </a>
             </div>
@@ -49,7 +49,7 @@ export default function HirePage() {
             </div>
           </div>
         </section>
-        <GettingStartedSection numbered={false} />
+        <HowHiringWorksSection />
       </main>
       <SiteFooter />
     </>
