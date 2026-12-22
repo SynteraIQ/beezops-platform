@@ -1,0 +1,9 @@
+[project]
+name = "opportunity-finder"
+version = "0.1.0"
+description = "A chat agent that finds competitions, clubs and events for a middle-school student."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

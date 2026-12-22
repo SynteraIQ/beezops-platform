@@ -1,0 +1,8 @@
+{
+  "grade": 8,
+  "city": "Atlanta",
+  "region": "Georgia",
+  "country": "US",
+  "timezone": "America/New_York",
+  "interests": ["math", "coding", "speech"]
+}
