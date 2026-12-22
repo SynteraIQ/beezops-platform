@@ -1,81 +1,61 @@
-"""The agent loop: send the conversation to Claude, run any tools it asks for, repeat until it answers."""
+"""The agent loop: send the conversation to the model, run any tools it asks for, repeat until it answers."""
 
+import json
 from datetime import date
 
-import anthropic
-from anthropic.lib.tools import BetaFunctionTool
-from anthropic.types.beta import BetaMessage, BetaMessageParam, BetaToolResultBlockParam
+from openai import OpenAI
+from openai.types.responses import Response, ResponseFunctionToolCall, ResponseInputItemParam, ResponseOutputItem
+from openai.types.responses.response_input_param import FunctionCallOutput
 
 from .prompts import system_prompt
 from .settings import Settings
 from .store import Store
-from .tools import local_tools, web_tools
+from .tools import LocalTool, local_tools, web_search_tool
 
-MAX_TOKENS = 16000
-FALLBACK_BETA = "server-side-fallback-2026-07-01"
+ConversationItem = ResponseInputItemParam | ResponseOutputItem
 
 
 class Agent:
-    def __init__(self, settings: Settings, client: anthropic.Anthropic | None = None) -> None:
+    def __init__(self, settings: Settings, client: OpenAI | None = None) -> None:
         self.settings = settings
-        self.client = client or anthropic.Anthropic()
+        self.client = client or OpenAI()
         self.store = Store(settings.data_dir)
         self.tools = local_tools(self.store)
-        self.tools_by_name: dict[str, BetaFunctionTool] = {tool.name: tool for tool in self.tools}
-        self.history: list[BetaMessageParam] = []
+        self.tools_by_name: dict[str, LocalTool] = {tool.name: tool for tool in self.tools}
+        self.history: list[ConversationItem] = []
 
     def ask(self, question: str) -> str:
         """Answer one question from the student. The full conversation is kept for follow-up questions."""
         self.history.append({"role": "user", "content": question})
         for _ in range(self.settings.max_steps):
-            response = self._call_claude()
-            # Keep every block Claude sends, unchanged, so the next request continues the same conversation.
-            self.history.append({"role": "assistant", "content": response.content})
+            response = self._call_model()
+            # Keep every output item, unchanged, so the next request continues the same conversation.
+            self.history += response.output
 
-            if response.stop_reason == "tool_use":
-                self.history.append({"role": "user", "content": self._run_tools(response)})
-                continue
-            if response.stop_reason == "pause_turn":
-                # A long web search paused; sending the conversation back lets it continue.
-                continue
-            if response.stop_reason == "refusal":
-                return "Sorry, I can't help with that one. Try asking a different way."
-            return answer_text(response)
+            calls = [item for item in response.output if item.type == "function_call"]
+            if not calls:
+                return response.output_text.strip() or "Sorry, I can't help with that one. Try asking a different way."
+            self.history += [self._run_tool(call) for call in calls]
         return "That took too many steps. Try asking a simpler question."
 
-    def _call_claude(self) -> BetaMessage:
-        return self.client.beta.messages.create(
+    def _call_model(self) -> Response:
+        return self.client.responses.create(
             model=self.settings.model,
-            max_tokens=MAX_TOKENS,
-            system=system_prompt(date.today()),
-            tools=[*web_tools(self.store.load_profile()), *self.tools],
-            messages=self.history,
-            output_config={"effort": self.settings.effort},
-            betas=[FALLBACK_BETA],
-            fallbacks="default",
+            instructions=system_prompt(date.today()),
+            tools=[web_search_tool(self.store.load_profile()), *(tool.definition() for tool in self.tools)],
+            input=self.history,
         )
 
-    def _run_tools(self, response: BetaMessage) -> list[BetaToolResultBlockParam]:
-        results: list[BetaToolResultBlockParam] = []
-        for block in response.content:
-            if block.type != "tool_use":
-                continue
-            tool = self.tools_by_name.get(block.name)
-            if tool is None:
-                results.append(error_result(block.id, f"Unknown tool: {block.name}"))
-                continue
-            try:
-                output = tool.call(block.input)
-            except ValueError as error:
-                results.append(error_result(block.id, str(error)))
-                continue
-            results.append({"type": "tool_result", "tool_use_id": block.id, "content": output})
-        return results
+    def _run_tool(self, call: ResponseFunctionToolCall) -> FunctionCallOutput:
+        tool = self.tools_by_name.get(call.name)
+        if tool is None:
+            return tool_output(call.call_id, f"Error: unknown tool {call.name}")
+        try:
+            arguments = json.loads(call.arguments)
+            return tool_output(call.call_id, tool.run(arguments))
+        except (json.JSONDecodeError, KeyError, TypeError) as error:
+            return tool_output(call.call_id, f"Error: invalid arguments ({error})")
 
 
-def answer_text(response: BetaMessage) -> str:
-    return "".join(block.text for block in response.content if block.type == "text").strip()
-
-
-def error_result(tool_use_id: str, message: str) -> BetaToolResultBlockParam:
-    return {"type": "tool_result", "tool_use_id": tool_use_id, "content": message, "is_error": True}
+def tool_output(call_id: str, output: str) -> FunctionCallOutput:
+    return {"type": "function_call_output", "call_id": call_id, "output": output}
