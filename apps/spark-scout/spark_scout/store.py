@@ -38,15 +38,16 @@ class Activity(TypedDict):
 class Store:
     """Keeps everything in plain JSON files that are easy to open and fix by hand."""
 
-    def __init__(self, data_dir: Path) -> None:
+    def __init__(self, data_dir: Path, default_profile: Profile | None = None) -> None:
         self.data_dir = data_dir
+        self.default_profile: Profile = default_profile or {}
         self.profile_path = data_dir / "profile.json"
         self.events_path = data_dir / "events.json"
         self.activities_path = data_dir / "activities.json"
 
     def load_profile(self) -> Profile:
         if not self.profile_path.exists():
-            return {}
+            return self.default_profile
         profile: Profile = json.loads(self.profile_path.read_text())
         return profile
 

@@ -1,7 +1,7 @@
 [project]
-name = "opportunity-finder"
+name = "spark-scout"
 version = "0.1.0"
-description = "A chat agent that finds competitions, clubs and events for a middle-school student."
+description = "Spark Scout: a chat agent that finds competitions, clubs and events for a middle-school student."
 requires-python = ">=3.10"
 
 [tool.pytest.ini_options]

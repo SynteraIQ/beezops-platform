@@ -1,15 +1,17 @@
 """Tests that run without calling the Claude API: a fake client plays Claude's side."""
 
 import json
+from collections.abc import Iterator
+from dataclasses import dataclass
 from pathlib import Path
 
 import anthropic
 from anthropic.types.beta import BetaMessage
 
-from opportunity_finder.agent import Agent
-from opportunity_finder.settings import Settings
-from opportunity_finder.store import Event, Store, sorted_by_deadline
-from opportunity_finder.tools import search_location, web_tools
+from spark_scout.agent import Agent
+from spark_scout.settings import Settings
+from spark_scout.store import Event, Store, sorted_by_deadline
+from spark_scout.tools import search_location, web_tools
 
 
 def message(stop_reason: str, content: list[dict[str, object]]) -> BetaMessage:
@@ -27,14 +29,48 @@ def message(stop_reason: str, content: list[dict[str, object]]) -> BetaMessage:
     )
 
 
+@dataclass
+class FakeBlock:
+    name: str
+
+
+@dataclass
+class FakeEvent:
+    type: str
+    text: str = ""
+    content_block: FakeBlock | None = None
+
+
+class FakeStream:
+    """Plays back one reply the way the SDK's stream does: block starts, text pieces, then the final message."""
+
+    def __init__(self, reply: BetaMessage) -> None:
+        self.reply = reply
+
+    def __enter__(self) -> "FakeStream":
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        return None
+
+    def __iter__(self) -> Iterator[FakeEvent]:
+        for block in self.reply.content:
+            yield FakeEvent("content_block_start", content_block=FakeBlock(getattr(block, "name", "")))
+            if block.type == "text":
+                yield FakeEvent("text", text=block.text)
+
+    def get_final_message(self) -> BetaMessage:
+        return self.reply
+
+
 class FakeMessages:
     def __init__(self, replies: list[BetaMessage]) -> None:
         self.replies = replies
         self.requests: list[dict[str, object]] = []
 
-    def create(self, **request: object) -> BetaMessage:
+    def stream(self, **request: object) -> FakeStream:
         self.requests.append(request)
-        return self.replies.pop(0)
+        return FakeStream(self.replies.pop(0))
 
 
 class FakeBeta:
@@ -131,3 +167,18 @@ def test_search_is_localised_only_when_profile_has_a_place() -> None:
         "country": "US",
     }
     assert "user_location" not in web_tools({})[0]
+
+
+def test_stream_reports_tool_status_and_text(tmp_path: Path) -> None:
+    agent, _ = make_agent(
+        tmp_path,
+        [
+            message("tool_use", [{"type": "tool_use", "id": "toolu_1", "name": "list_events", "input": {}}]),
+            message("end_turn", [{"type": "text", "text": "Nothing saved yet."}]),
+        ],
+    )
+
+    updates = list(agent.stream("What have I saved?"))
+
+    assert updates[0].kind == "status"
+    assert "".join(u.text for u in updates if u.kind == "text") == "Nothing saved yet."

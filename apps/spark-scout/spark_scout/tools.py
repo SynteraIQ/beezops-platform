@@ -50,12 +50,12 @@ def search_location(profile: Profile) -> BetaUserLocationParam | None:
 def local_tools(store: Store) -> list[BetaFunctionTool]:
     """Tools that run on this computer. Each returns JSON text for Claude to read."""
 
-    @beta_tool
+    @beta_tool(eager_input_streaming=True)
     def get_profile() -> str:
         """Get the student's profile: grade, city and interests. Use it to tailor searches and advice."""
         return json.dumps(store.load_profile())
 
-    @beta_tool
+    @beta_tool(eager_input_streaming=True)
     def save_event(
         name: str,
         category: str,
@@ -91,12 +91,12 @@ def local_tools(store: Store) -> list[BetaFunctionTool]:
         }
         return json.dumps(store.add_event(event))
 
-    @beta_tool
+    @beta_tool(eager_input_streaming=True)
     def list_events() -> str:
         """List the student's saved events, soonest registration deadline first."""
         return json.dumps(sorted_by_deadline(store.load_events()))
 
-    @beta_tool
+    @beta_tool(eager_input_streaming=True)
     def remove_event(event_id: str) -> str:
         """Remove a saved event from the list.
 
@@ -106,7 +106,7 @@ def local_tools(store: Store) -> list[BetaFunctionTool]:
         removed = store.remove_event(event_id)
         return json.dumps({"removed": removed, "event_id": event_id})
 
-    @beta_tool
+    @beta_tool(eager_input_streaming=True)
     def log_activity(date: str, title: str, category: str, details: str) -> str:
         """Record something the student did, for planning ahead: a contest result, a club role, a project.
 
