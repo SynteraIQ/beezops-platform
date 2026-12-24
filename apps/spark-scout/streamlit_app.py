@@ -52,6 +52,9 @@ def require_password() -> None:
     password = secret("SPARK_SCOUT_PASSWORD")
     if not isinstance(password, str) or st.session_state.get("signed_in"):
         return
+    if not password:
+        st.error("SPARK_SCOUT_PASSWORD is empty. Set it in the app's secrets.")
+        st.stop()
     with st.form("sign_in"):
         attempt = st.text_input("Password", type="password")
         if st.form_submit_button("Open Spark Scout"):
